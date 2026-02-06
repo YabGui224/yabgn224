@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 import { Providers } from "@/components/Providers";
 
@@ -30,6 +31,7 @@ export default function RootLayout({
         className={`${inter.variable} ${outfit.variable} antialiased bg-background text-foreground font-sans selection:bg-cyan-500/30 transition-colors duration-300`}
       >
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );
