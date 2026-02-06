@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+}
+
+/* Custom Utilities */
+@utility container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+@utility section-padding {
+  @apply py-20 sm:py-24;
+}
+
+/* Updated glass-card to use semantic colors */
+@utility glass-card {
+  @apply bg-card/50 backdrop-blur-md border border-border/50 shadow-xl;
+}
+
+@utility scrollbar-hide {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+@layer base {
+  :root {
+    /* Fixed Dark Mode Variables */
+    --background: #020617;
+    /* slate-950 */
+    --foreground: #e2e8f0;
+    /* slate-200 */
+    --card: #0f172a;
+    /* slate-900 */
+    --card-foreground: #e2e8f0;
+    --border: #1e293b;
+    /* slate-800 */
+    --muted: #1e293b;
+    /* slate-800 */
+    --muted-foreground: #94a3b8;
+    /* slate-400 */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
